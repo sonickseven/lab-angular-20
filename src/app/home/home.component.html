@@ -1,0 +1,58 @@
+<div>
+  <h2>We are going to create heroes!!</h2>
+
+  <div class="content_grid" style="display: flex;">
+    <section class="add-charactcer">
+      <div class="input-change-name">
+        <div style="padding-top: 5px; padding-bottom: 5px;">
+          <label for="titleInput">Change the title of component</label>
+        </div>
+        <div style="padding-top: 5px; padding-bottom: 5px;">
+          <input id="titleInput" type="text" [value]="name()" (change)="changeTitle(txtName.value)" #txtName />
+        </div>
+      </div>
+
+      <div class="input-change-power">
+        <div style="padding-top: 5px; padding-bottom: 5px;">
+          <label for="powerInput">Give me the power</label>
+        </div>
+        <div style="padding-top: 5px; padding-bottom: 5px;">
+          <input id="powerInput" type="text" [value]="power()" (change)="changePower(+txtPower.value)" #txtPower />
+        </div>
+      </div>
+
+
+      <div style="padding-top: 5px; padding-bottom: 5px;">
+        <button (click)="addCharacter()">Add character</button>
+      </div>
+
+       <div style="padding-top: 5px; padding-bottom: 5px;">
+        <button (click)="showAllCharactersFn()">Show All Heroes</button>
+      </div>
+
+    </section>
+    <section class="list-character">
+      <h3>Listado</h3>
+      <ol>
+        @for (character of characters(); track character.name) {
+          @if (character.power > 300 && showAllCharacters()) {
+             <li  style="padding-top: 10px;">
+            <strong [ngClass]="powerClasses()" style="display: inline-block; padding-left: 10px;">{{ character.name }}</strong>
+            <div
+              [class.danger-power]="character.power > 2999"
+              [class.medium-power]="character.power < 2999"
+              [class.low-power]="character.power < 1000"
+              class="danger-power"
+              style="display: inline-block; padding-left: 10px;">
+              {{ character.power }}
+            </div>
+          </li>
+          }
+         
+        }
+      </ol>
+    </section>
+  </div>
+
+
+</div>

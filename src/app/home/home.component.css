@@ -1,0 +1,18 @@
+.danger-power{
+    color: red;
+    font-weight: bold;
+}
+
+.medium-power{
+    color: blue;
+    font-weight: bold;
+}
+
+.low-power{
+    color: green;
+}
+
+.super-danger-power{
+    color: red;
+    font-weight: bold;
+}
